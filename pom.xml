@@ -29,6 +29,7 @@
 
   <properties>
     <tycho.scmUrl>scm:git:git://git.eclipse.org/gitroot/dali/webtools.dali.git</tycho.scmUrl>
+    <eclipselink-jpql.version>5.0.2</eclipselink-jpql.version>
   </properties>
 
   <repositories>
@@ -71,13 +72,31 @@
     </repository>
   </repositories>
 
+  <!--
+    EclipseLink publishes no p2 site for 3.x and later, so the JPQL parser comes
+    from Maven Central. Declared here, not in wtp-parent, so it affects Dali only.
+  -->
+  <dependencies>
+    <dependency>
+      <groupId>org.eclipse.persistence</groupId>
+      <artifactId>org.eclipse.persistence.jpa.jpql</artifactId>
+      <version>${eclipselink-jpql.version}</version>
+    </dependency>
+  </dependencies>
+
   <!-- Bug 526334 - ignore vestigial project settings which appear in Eclipse but are ignored by Tycho, like API access restrictions -->
   <build>
     <plugins>
       <plugin>
         <groupId>org.eclipse.tycho</groupId>
+        <artifactId>target-platform-configuration</artifactId>
+        <configuration>
+          <pomDependencies>consider</pomDependencies>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.eclipse.tycho</groupId>
         <artifactId>tycho-compiler-plugin</artifactId>
-        <version>${tycho.version}</version>
         <configuration>
           <useProjectSettings>false</useProjectSettings>
         </configuration>

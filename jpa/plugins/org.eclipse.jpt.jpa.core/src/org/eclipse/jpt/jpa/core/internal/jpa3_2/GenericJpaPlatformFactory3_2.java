@@ -18,7 +18,7 @@ import org.eclipse.jpt.jpa.core.internal.GenericJpaPlatform;
 import org.eclipse.jpt.jpa.core.internal.JpaAnnotationProvider;
 import org.eclipse.jpt.jpa.core.internal.jpa3_0.GenericJpaAnnotationDefinitionProvider3_0;
 import org.eclipse.jpt.jpa.core.internal.jpa3_1.GenericJpaPlatformFactory3_1;
-import org.eclipse.persistence.jpa.jpql.parser.JPQLGrammar2_1;
+import org.eclipse.persistence.jpa.jpql.parser.JPQLGrammar3_2;
 
 /**
  * All the state in the JPA platform should be "static" (i.e. unchanging once it
@@ -31,6 +31,6 @@ public class GenericJpaPlatformFactory3_2 extends GenericJpaPlatformFactory3_1 {
 		return new GenericJpaPlatform(config, this.buildJpaVersion(config.getJpaFacetVersion()),
 				new GenericJpaFactory3_2(),
 				new JpaAnnotationProvider(GenericJpaAnnotationDefinitionProvider3_0.instance()),
-				GenericJpaPlatformProvider3_2.instance(), this.buildJpaPlatformVariation(), JPQLGrammar2_1.instance());
+				GenericJpaPlatformProvider3_2.instance(), this.buildJpaPlatformVariation(), JPQLGrammar3_2.instance());
 	}
 }

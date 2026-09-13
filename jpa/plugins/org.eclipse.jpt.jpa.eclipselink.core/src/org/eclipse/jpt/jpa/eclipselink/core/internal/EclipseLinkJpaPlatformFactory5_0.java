@@ -19,7 +19,7 @@ import org.eclipse.jpt.jpa.core.internal.GenericJpaPlatform;
 import org.eclipse.jpt.jpa.core.internal.JpaAnnotationProvider;
 import org.eclipse.jpt.jpa.core.internal.jpa3_0.GenericJpaAnnotationDefinitionProvider3_0;
 import org.eclipse.jpt.jpa.eclipselink.core.internal.EclipseLinkJpaPlatformFactory.EclipseLinkJpaPlatformVersion;
-import org.eclipse.persistence.jpa.jpql.parser.EclipseLinkJPQLGrammar2_6;
+import org.eclipse.persistence.jpa.jpql.parser.EclipseLinkJPQLGrammar5_0;
 import org.eclipse.wst.common.project.facet.core.IProjectFacetVersion;
 
 /**
@@ -28,12 +28,8 @@ import org.eclipse.wst.common.project.facet.core.IProjectFacetVersion;
  * Implements Jakarta Persistence 3.2 and requires Java 17, which the
  * <code>jpt.jpa</code> 3.2 facet already enforces.
  * <p>
- * <strong>JPQL grammar:</strong> this platform should use
- * {@code EclipseLinkJPQLGrammar5_0}, which ships only in the 5.x
- * {@code org.eclipse.persistence.jpa.jpql} bundle. The target platform resolves
- * 2.7.3 today, so the most recent grammar available here is 2.6. Moving the
- * parser (issue #9, tracked separately) is what makes 5_0 usable; until then
- * JPQL content assist and validation run on the 2.6 grammar.
+ * Uses {@code EclipseLinkJPQLGrammar5_0}, which ships in the 5.x
+ * {@code org.eclipse.persistence.jpa.jpql} bundle.
  */
 public class EclipseLinkJpaPlatformFactory5_0
 	extends EclipseLinkJpaPlatformFactory2_5
@@ -64,8 +60,7 @@ public class EclipseLinkJpaPlatformFactory5_0
 			buildAnnotationProvider(),
 			EclipseLinkJpaPlatformProvider5_0.instance(),
 			buildJpaVariation(),
-			// EclipseLink 2.6 grammar: newest one in the bundled JPQL parser (2.7.3); 4.0/5.0 grammars need a newer parser (#9)
-			EclipseLinkJPQLGrammar2_6.instance());
+			EclipseLinkJPQLGrammar5_0.instance());
 	}
 
 	@Override

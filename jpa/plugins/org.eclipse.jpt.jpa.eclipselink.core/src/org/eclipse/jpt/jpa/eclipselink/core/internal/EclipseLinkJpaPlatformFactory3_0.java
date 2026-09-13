@@ -61,7 +61,7 @@ public class EclipseLinkJpaPlatformFactory3_0
 			buildAnnotationProvider(),
 			EclipseLinkJpaPlatformProvider3_0.instance(),
 			buildJpaVariation(),
-			// EclipseLink 2.6 grammar: newest one in the bundled JPQL parser (2.7.3); 4.0/5.0 grammars need a newer parser (#9)
+			// EclipseLink ships no grammar between 2.6 and 4.0
 			EclipseLinkJPQLGrammar2_6.instance());
 	}
 

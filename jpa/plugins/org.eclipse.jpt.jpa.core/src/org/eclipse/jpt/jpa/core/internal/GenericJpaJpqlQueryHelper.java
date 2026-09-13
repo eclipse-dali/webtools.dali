@@ -120,6 +120,7 @@ public class GenericJpaJpqlQueryHelper extends JpaJpqlQueryHelper {
 		switch (getGrammar().getJPAVersion()) {
 			case VERSION_1_0: return new JPQLQueryBuilder1_0();
 			case VERSION_2_0: return new JPQLQueryBuilder2_0();
+			// 2.1 is the newest builder the parser provides, so later versions use it too
 			default:          return new JPQLQueryBuilder2_1();
 		}
 	}
